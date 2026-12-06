@@ -7,6 +7,7 @@
 
 return {
     "kdheepak/lazygit.nvim",
+    enabled = false,  -- 停用 LazyGit 整合
     dependencies = {
         "nvim-lua/plenary.nvim",  -- 必要的依賴
     },
