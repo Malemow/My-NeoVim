@@ -302,7 +302,7 @@ clipboard = "unnamedplus"  -- 使用系統剪貼簿
 | **mini.ai** | 增強文字物件 | `a`, `i` 增強 |
 | **mini.move** | 移動行/區塊 | `<A-hjkl>` |
 | **mini.bufremove** | 安全關閉 buffer | `<Space>q/Q` |
-| **mini.sessions** | 會話管理 | `<Space>Ss/Sw/Sl` |
+| **mini.sessions** | 會話管理（手動保存／載入） | `<Space>Ss/Sw/Sl/Sn/Sd` |
 | **nvim-ts-autotag** | HTML/JSX 自動關閉標籤 | - |
 
 #### 🐛 調試與測試 (4 個)
@@ -493,14 +493,23 @@ ensure_installed = {
 
 ### 6. 會話管理
 
+會話**不會自動讀取，也不會自動保存**（`autoread = false`、`autowrite = false`），需要時手動操作。
+
+| 快捷鍵 | 功能 |
+|--------|------|
+| `<Space>Sw` | 保存當前目錄會話 |
+| `<Space>Sn` | 保存命名會話 |
+| `<Space>Ss` | 恢復當前目錄會話 |
+| `<Space>Sl` | 選擇並載入會話 |
+| `<Space>Sd` | 刪除會話 |
+
 **工作流程**:
-1. 在專案目錄啟動 Neovim
+1. 在專案目錄啟動 Neovim，看到首頁（mini.starter）
 2. 開啟檔案、設定視窗佈局
-3. 退出時自動保存會話
-4. 下次啟動時：
-   - 看到首頁（mini.starter）
-   - `<Space>Ss` - 恢復上次會話
-   - `<Space>Sl` - 選擇其他會話
+3. 想保留時按 `<Space>Sw`（或 `<Space>Sn` 取名）保存；退出時**不會**自動保存
+4. 下次啟動後按 `<Space>Ss` 恢復，或 `<Space>Sl` 選擇其他會話
+
+會話檔案存在 `stdpath("data")/sessions/`（macOS / Linux 為 `~/.local/share/nvim/sessions/`）。
 
 ---
 
@@ -682,13 +691,13 @@ shell = "powershell"  -- 或 "pwsh" (PowerShell 7+)
 
 **方法 3**: 在 `which-key.lua` 註冊快捷鍵說明
 
-### Q: 會話管理干擾我的工作流程？
+### Q: 想恢復自動保存／自動載入會話？
 
-已將 `autoread` 設為 `false`，啟動時顯示首頁。
+目前 `autoread`、`autowrite` 都是 `false`。在 `lua/plugins/mini-sessions.lua` 改回：
 
-如需完全禁用會話管理，在 `mini-sessions.lua` 中設定:
 ```lua
-autowrite = false,  -- 不自動保存
+autoread = true,   -- 啟動時自動載入當前目錄會話
+autowrite = true,  -- 退出時自動保存會話
 ```
 
 ### Q: mini.nvim 系列插件太多了？

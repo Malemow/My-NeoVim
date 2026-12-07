@@ -52,10 +52,10 @@ return {
     },
     opts = {
         -- 自動讀取會話（啟動時）
-        autoread = true, -- 改為 false，啟動時顯示首頁而非自動載入會話
+        autoread = false, -- 啟動時顯示首頁而非自動載入會話（需要時用 <leader>Ss / <leader>Sl 手動載入）
 
         -- 自動保存會話（退出時）
-        autowrite = true, -- 保持開啟，退出時自動保存
+        autowrite = false, -- 不自動保存（需要時用 <leader>Sw / <leader>Sn 手動保存）
 
         -- 會話保存目錄
         directory = vim.fn.stdpath("data") .. "/sessions/",
