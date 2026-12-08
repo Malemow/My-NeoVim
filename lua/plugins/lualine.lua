@@ -17,11 +17,15 @@ return {
         
         -- 將所有部分的背景設為 NONE
         for _, mode in pairs(transparent_theme) do
-            for _, section in pairs(mode) do
+            for name, section in pairs(mode) do
                 if type(section) == "table" then
+                    -- a 區（左下模式、右下位置）原本是「彩色底 + 黑字」，
+                    -- 背景透明後黑字會看不見，改用原本的模式色當文字顏色
+                    if name == "a" then
+                        section.fg = section.bg
+                        section.gui = "bold"
+                    end
                     section.bg = "NONE"
-                    -- 如果文字顏色太淺，可以在這裡強制加深或調整
-                    -- 但通常 dracula 主題的 fg 已經很鮮豔
                 end
             end
         end
@@ -64,7 +68,19 @@ return {
             -- 分為左、中、右三個區域（a-c 為左，x-z 為右）
             sections = {
                 -- 左側區域
-                lualine_a = { "mode" },           -- 顯示模式（NORMAL, INSERT, VISUAL 等）
+                lualine_a = {                     -- 顯示模式（NORMAL, INSERT, VISUAL 等）
+                    {
+                        "mode",
+                        -- 從 kitty scrollback_pager 開啟時（kitty.conf 以 --cmd 設定 g:kitty_scrollback），
+                        -- 把 NORMAL / TERMINAL 顯示為 SCROLLBACK，其他模式（VISUAL 等）照原樣顯示
+                        fmt = function(str)
+                            if vim.g.kitty_scrollback == 1 and (str == "NORMAL" or str == "TERMINAL") then
+                                return "SCROLLBACK"
+                            end
+                            return str
+                        end,
+                    },
+                },
                 lualine_b = { "branch", "diff" }, -- Git 分支 + diff 統計
                 lualine_c = {
                     {
